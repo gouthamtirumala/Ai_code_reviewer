@@ -1,8 +1,7 @@
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 import streamlit as st
 
-# Configure API Key
-genai.configure(api_key="AIzaSyDIL80dFbGZ49H4Cpo_PObJg21oGdZBOrI")
 
 # Streamlit UI
 st.title('AI Code Review')
@@ -20,14 +19,17 @@ if st.button("code Review"):
     Provide the fixed code and explain the reasoning behind the corrections or suggestions.
     """
 
-# Load Generative AI Model
-        model = genai.GenerativeModel(model_name='models/gemini-2.0-flash-exp',
-                              system_instruction=system_prompt)
-        response=model.generate_content(user_prompt)
+# Reads GEMINI_API_KEY from the environment
+        client = genai.Client()
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=user_prompt,
+            config=types.GenerateContentConfig(system_instruction=system_prompt),
+        )
 
         st.subheader("AI Review")
         st.write(response.text)
     else:
-        st.warning("please eneter some code to review")
+        st.warning("please enter some code to review")
 
 
